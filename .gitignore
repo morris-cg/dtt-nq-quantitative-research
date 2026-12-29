@@ -1,0 +1,20 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Do not publish vendor-supplied or cleaned one-minute market data by default.
+data/NQ_1min.csv
+data/NQ_1min_clean.csv
+data/NQ_1min_review.csv
+data/NQ_1min_research.csv
+data/NQ_15min_research.csv
+
+# Local logs and temporary files
+*.log
+*.tmp
