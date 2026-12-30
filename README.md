@@ -44,6 +44,45 @@ Source: [Trading-Commodity NQ historical data](https://trading-commodity.com/dow
 
 The event definitions are **researcher-coded proxies**, not a claim to have fully reproduced every discretionary condition in DTT.
 
+## Research workflow
+
+The project was developed through ten stages, progressing from raw market-data validation to statistical analysis and out-of-sample forecasting.
+
+### Stage 1 — Data acquisition
+Obtained historical one-minute NQ futures OHLCV data and inspected its structure, timestamp conventions, coverage and completeness.
+
+### Stage 2 — Data cleaning and validation
+Audited duplicate timestamps, suspicious price records and missing observations. Resolved duplicate records and excluded identified anomalies from the primary research dataset.
+
+### Stage 3 — Market data construction
+Constructed continuous research segments and derived 15-minute market data. Preserved unexplained gaps rather than artificially filling missing observations.
+
+### Stage 4 — Feature construction
+Developed time-based market features, including local swing levels, price ranges and realised-movement measures.
+
+### Stage 5 — Liquidity-sweep identification
+Implemented operational bearish and bullish sweep proxies using previously identified swing levels and subsequent candle closes.
+
+### Stage 6 — Individual sweep analysis
+Evaluated forward returns following individual sweep events across multiple horizons, testing whether either direction demonstrated a consistent directional effect.
+
+### Stage 7 — Historical control construction
+Developed historical same-clock control observations from strictly earlier trading dates. Matched controls using pre-event volatility, range and movement characteristics.
+
+### Stage 8 — Sequence and volatility analysis
+Identified opposing-sweep sequences and compared their subsequent realised volatility against matched historical controls.
+
+### Stage 9 — Statistical validation and robustness
+Applied date-aware bootstrap inference, multiple-testing adjustments and additional matching and temporal robustness checks.
+
+### Stage 10 — Out-of-sample forecasting
+Compared baseline and sequence-enhanced Ridge regression models using chronological train/test splits. Evaluated forecast errors, calibration and performance during extreme-volatility regimes.
+
+### Research outcome
+
+The analysis found an association between opposing-sweep sequences and elevated subsequent realised volatility, but did not establish robust directional predictability or meaningful incremental forecasting improvement from the sequence indicator.
+
+
 ## Repository layout
 
 The analysis scripts currently use paths relative to the project root. Keep the `data/` directory at the root unless you also update the scripts.
