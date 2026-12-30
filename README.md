@@ -50,23 +50,22 @@ The project was developed through ten stages, progressing from raw market-data v
 
 ```mermaid
 flowchart TD
-    A["1. Data acquisition"] --> B["2. Data cleaning and validation"]
-    B --> C["3. Market data construction"]
-    C --> D["4. Feature construction"]
-    D --> E["5. Liquidity-sweep identification"]
-    E --> F["6. Individual sweep analysis"]
-    F --> G["7. Historical control construction"]
-    G --> H["8. Sequence and volatility analysis"]
-    H --> I["9. Statistical validation and robustness"]
-    I --> J["10. Out-of-sample forecasting"]
+    A["1. Data Acquisition"] --> B["2. Data Cleaning"]
+    B --> C["3. Market Data Construction"]
+    C --> D["4. Feature Engineering"]
+    D --> E["5. Sweep Identification"]
+    E --> F["6. Individual Sweep Analysis"]
+    F --> G["7. Historical Control Matching"]
+    G --> H["8. Sequence & Volatility Analysis"]
+    H --> I["9. Statistical Validation"]
+    I --> J["10. Out-of-Sample Forecasting"]
 
-    J --> K["Final research conclusions"]
+    J --> K["Research Conclusions"]
 
-    K --> L["No robust directional edge established"]
-    K --> M["Elevated volatility associated with opposing-sweep sequences"]
-    K --> N["No meaningful incremental forecasting improvement"]
+    K --> L["No robust directional edge"]
+    K --> M["Higher volatility after sweep sequences"]
+    K --> N["No meaningful forecast improvement"]
 ```
-
 ### Stage 1 — Data acquisition
 Obtained historical one-minute NQ futures OHLCV data and inspected its structure, timestamp conventions, coverage and completeness.
 
