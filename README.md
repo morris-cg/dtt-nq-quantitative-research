@@ -12,12 +12,31 @@ Empirical research into time-based liquidity-sweep concepts associated with *Dig
 
 ## Main findings
 
-- **Individual sweeps:** no robust directional return edge was established. Mean returns were noisy, win rates were near 50%, and paired date-level bootstrap confidence intervals included zero.
-- **Opposing-sweep sequences:** in the strict matched-control analysis, sequence events were associated with higher subsequent realised volatility than historical same-clock controls. The estimated differences were approximately +2.91, +4.22, +4.87 and +5.41 NQ points over 5-, 10-, 15- and 20-minute horizons.
-- **Forecasting:** adding a binary sequence indicator to the baseline Ridge model produced negligible and inconsistent changes in out-of-sample RMSE.
-- **Extreme regimes:** the simple forecasting model materially underpredicted high-volatility observations, particularly on 7 April 2025.
+| Research component | Finding | Interpretation |
+|---|---|---|
+| Individual liquidity sweeps | No robust directional return effect | Sweep direction did not reliably predict subsequent returns. |
+| Opposing-sweep sequences | Higher subsequent realised volatility | Sequence events were associated with elevated volatility relative to matched historical controls. |
+| Volatility forecasting | Negligible incremental RMSE improvement | Adding the sequence indicator did not materially improve out-of-sample forecasts. |
+| Extreme-volatility regimes | Significant underprediction | The baseline model struggled to capture extreme market conditions, particularly on 7 April 2025. |
 
-These are conditional associations under the operational definitions and data used in this project. They should not be interpreted as evidence of a trading edge.
+### Matched-control volatility results
+
+The strict matched-control analysis produced the following differences in subsequent realised volatility between sequence events and historical controls:
+
+| Forward horizon | Mean volatility difference (NQ points) | 95% confidence interval |
+|---|---:|---:|
+| 5 minutes | +2.91 | +0.93 to +5.09 |
+| 10 minutes | +4.22 | +2.09 to +6.67 |
+| 15 minutes | +4.87 | +2.35 to +7.73 |
+| 20 minutes | +5.41 | +2.70 to +8.32 |
+
+After multiple-testing adjustment across the 16 tested metrics and horizons, the 10-, 15- and 20-minute volatility results remained statistically significant. The 5-minute result did not.
+
+### Interpretation
+
+The strongest empirical finding was an association between opposing-sweep sequences and elevated subsequent realised volatility. However, the sequence indicator did not provide meaningful incremental forecasting improvement in the tested Ridge regression models.
+
+These findings are conditional on the operational event definitions, matching procedure and historical dataset. They do not establish causality, directional predictability or a profitable trading strategy.
 
 ## Data
 
