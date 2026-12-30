@@ -48,6 +48,25 @@ The event definitions are **researcher-coded proxies**, not a claim to have full
 
 The project was developed through ten stages, progressing from raw market-data validation to statistical analysis and out-of-sample forecasting.
 
+```mermaid
+flowchart TD
+    A["1. Data acquisition"] --> B["2. Data cleaning and validation"]
+    B --> C["3. Market data construction"]
+    C --> D["4. Feature construction"]
+    D --> E["5. Liquidity-sweep identification"]
+    E --> F["6. Individual sweep analysis"]
+    F --> G["7. Historical control construction"]
+    G --> H["8. Sequence and volatility analysis"]
+    H --> I["9. Statistical validation and robustness"]
+    I --> J["10. Out-of-sample forecasting"]
+
+    J --> K["Final research conclusions"]
+
+    K --> L["No robust directional edge established"]
+    K --> M["Elevated volatility associated with opposing-sweep sequences"]
+    K --> N["No meaningful incremental forecasting improvement"]
+```
+
 ### Stage 1 — Data acquisition
 Obtained historical one-minute NQ futures OHLCV data and inspected its structure, timestamp conventions, coverage and completeness.
 
