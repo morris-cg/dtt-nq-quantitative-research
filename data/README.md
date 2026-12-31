@@ -1,17 +1,33 @@
-# Data directory
+# Data Directory
 
 Do not commit raw vendor-supplied market data unless its licence explicitly permits redistribution.
 
-## Expected local source files
+## Source data
 
-The research scripts use one-minute NQ data and generate intermediate/derived CSV files in this directory. The principal cleaned research input is:
+The core research pipeline begins with:
 
-- `NQ_1min_research.csv` — local-only input; ignored by Git by default.
-- `NQ_15min_research.csv` — local-only resampled input; ignored by Git by default.
+- `NQ_1min.csv` — original one-minute NQ futures data obtained from the data provider.
 
-Derived research outputs can be committed selectively where appropriate, for example:
-- final statistical validation summaries and bootstrap outputs;
-- sequence forecasting comparison summaries;
-- original-model error summaries.
+## Generated datasets
+
+The preprocessing pipeline generates:
+
+- `NQ_1min_clean.csv` — cleaned one-minute dataset.
+- `NQ_1min_review.csv` — dataset containing records flagged for review.
+- `NQ_1min_research.csv` — final one-minute research dataset.
+
+Additional analysis scripts may generate:
+
+- `NQ_15min_research.csv` — resampled 15-minute research dataset.
+
+These local datasets are excluded from Git tracking by `.gitignore`.
+
+## Research outputs
+
+Derived research outputs may be committed selectively where appropriate, including:
+
+- Statistical validation summaries and bootstrap results.
+- Sequence forecasting comparison summaries.
+- Model error analysis outputs.
 
 Before publishing any CSV, check that it does not contain raw market bars, licensed vendor data, personal information, or unnecessary high-volume intermediate records.
